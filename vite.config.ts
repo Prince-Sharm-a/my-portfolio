@@ -8,7 +8,7 @@ import path from "path";
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
-    // apply: 'serve',
+    apply: 'serve',
   },
   base: "/prince-sharma/",
 
