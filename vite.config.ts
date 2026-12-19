@@ -8,8 +8,10 @@ import path from "path";
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    // apply: 'serve',
   },
+  base: "/prince-sharma/",
+
   plugins: [
     react(),
     tailwindcss(),
@@ -21,6 +23,9 @@ export default defineConfig({
     },
   },
   server: {
-    host: '0.0.0.0'
+    host: '0.0.0.0',
+    allowedHosts: [
+      '.trycloudflare.com'
+    ]
   }
 })

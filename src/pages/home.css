@@ -1,7 +1,7 @@
 .topbar {
   height: 80px;
   width: 100%;
-  padding: 0 96px;
+  padding: 0 4%;
   margin: auto;
   display: flex;
   align-items: center;
@@ -1084,7 +1084,7 @@
 }
 @media (max-width: 900px) {
   .topbar {
-    width: calc(100% - 56px);
+    width: 100%;
   }
   .hero {
     grid-template-columns: 1fr 0.8fr;
@@ -1122,7 +1122,7 @@
     min-width: 320px;
   }
   .topbar {
-    width: calc(100% - 40px);
+    width: 100%;
   }
   .topbar {
     height: 66px;

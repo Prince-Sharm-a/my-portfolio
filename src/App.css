@@ -55,7 +55,7 @@
 }
 
 .page-width {
-  width: calc(100% - 96px);
+  width: calc(100% - 4%);
   margin-inline: auto;
   scrollbar-width: none;
 }

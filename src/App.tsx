@@ -28,7 +28,9 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+], {
+  basename: "/prince-sharma",
+});
 
 function App() {
   // const [showStartupScreen, setShowStartupScreen] = useState(true);
