@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f7f7f1" />
+  <circle cx="1037" cy="146" r="185" fill="#d9f258" opacity=".55" />
+  <circle cx="1037" cy="146" r="132" stroke="#c5cabb" stroke-width="2" />
+  <circle cx="1037" cy="146" r="91" stroke="#c5cabb" stroke-width="2" />
+  <rect x="65" y="58" width="70" height="70" rx="18" fill="#20251f" />
+  <text x="78" y="105" fill="#fbfaf7" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="-2">PS</text>
+  <circle cx="122" cy="104" r="4" fill="#d9f258" />
+  <text x="65" y="232" fill="#74786f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" letter-spacing="3">FULL-STACK DEVELOPER  /  ROORKEE, INDIA</text>
+  <text x="65" y="335" fill="#20251f" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" letter-spacing="-3">Prince Sharma</text>
+  <text x="68" y="397" fill="#666b62" font-family="Arial, Helvetica, sans-serif" font-size="25">Full-stack developer building reliable, production-ready software.</text>
+  <text x="68" y="435" fill="#74786f" font-family="Arial, Helvetica, sans-serif" font-size="18">React  ·  Laravel  ·  FastAPI  ·  Spring Boot  ·  Computer Vision</text>
+  <text x="68" y="466" fill="#74786f" font-family="Arial, Helvetica, sans-serif" font-size="16">B.Tech Computer Science (AI/ML)  ·  Production product experience</text>
+  <rect x="65" y="500" width="1070" height="1" fill="#dedfd5" />
+  <text x="65" y="555" fill="#70756b" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2">SELECTED WORK  ·  EXPERIENCE  ·  TECHNICAL SKILLS</text>
+  <rect x="852" y="318" width="276" height="178" rx="7" fill="#fff" stroke="#e4e5dc" />
+  <circle cx="874" cy="340" r="4" fill="#e7a39a" />
+  <circle cx="889" cy="340" r="4" fill="#e9d287" />
+  <circle cx="904" cy="340" r="4" fill="#bbce83" />
+  <text x="874" y="380" fill="#819836" font-family="monospace" font-size="14">const developer = &#123;</text>
+  <text x="890" y="403" fill="#74786f" font-family="monospace" font-size="13">experience: "1+ years",</text>
+  <text x="890" y="424" fill="#74786f" font-family="monospace" font-size="13">focus: "full stack",</text>
+  <text x="890" y="445" fill="#74786f" font-family="monospace" font-size="13">build: "with care"</text>
+  <text x="874" y="468" fill="#819836" font-family="monospace" font-size="14">&#125;;</text>
+</svg>
