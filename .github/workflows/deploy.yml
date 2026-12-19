@@ -1,0 +1,104 @@
+name: Build and Deploy Portfolio
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: Code Quality and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build React application
+        run: npm run build
+
+  docker-build:
+    name: Build and Push Docker Image
+    runs-on: ubuntu-latest
+    needs: ci
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/my-portfolio:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/my-portfolio:${{ github.sha }}
+
+  deploy:
+    name: Deploy to Oracle VM
+    runs-on: ubuntu-latest
+    needs: docker-build
+
+    steps:
+      - name: Deploy to Oracle VM
+        uses: appleboy/ssh-action@v1.2.2
+        with: 
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ${{ secrets.ORACLE_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          script: |
+            set -e
+
+            echo "Pulling latest Docker image..."
+            sudo docker pull ${{ secrets.DOCKERHUB_USERNAME }}/my-portfolio:latest
+
+            echo "Starting new Deployment..."
+
+            sudo docker stop my-portfolio || true
+            sudo docker rm my-portfolio || true
+
+            sudo docker run -d \
+              --name my-portfolio \
+              --restart unless-stopped \
+              -p 127.0.0.1:3100:80 \
+              ${{ secrets.DOCKERHUB_USERNAME }}/my-portfolio:latest
+
+            sudo docker image prune -f
+
+            echo "Checking application health..."
+
+            for i in $(seq 1 15); do
+              if curl -fsS http://127.0.0.1:3100/ > /dev/null; then
+                echo "Deployment successful!"
+                exit 0
+              fi
+              sleep 2
+            done
+
+            echo "Deployment health check failed!"
+            sudo docker logs my-portfolio
+            exit 1
