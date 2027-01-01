@@ -23,6 +23,13 @@ export default function HeroSection() {
           <a className="button button-dark" href="#work">
             Explore my work <span>↓</span>
           </a>
+          <a
+            className="button button-resume"
+            href="/Prince_Sharma_Resume_SD.pdf"
+            download="Prince_Sharma_Resume.pdf"
+          >
+            Download resume <span aria-hidden="true">↓</span>
+          </a>
           <a className="text-link" href="mailto:princesharma4867@gmail.com">
             Get in touch <Arrow />
           </a>

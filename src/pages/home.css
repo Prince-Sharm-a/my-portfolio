@@ -101,7 +101,8 @@
 }
 .hero-actions {
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   align-items: center;
 }
 .button {
@@ -120,6 +121,14 @@
 .button-dark span {
   font-size: 17px;
   color: var(--green);
+}
+.button-resume {
+  border: 1px solid #d9d8d0;
+  color: var(--ink);
+}
+.button-resume span {
+  font-size: 16px;
+  color: #839d33;
 }
 .text-link {
   font-size: 12px;
