@@ -9,23 +9,25 @@ const technologyIcons: Record<string, string> = {
 function TechTag({ label }: { label: string }) {
   const icon = technologyIcons[label];
   return (
-    <span className="tech-tag">
-      {icon ? (
-        <img
-          className="technology-icon"
-          src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}.svg`}
-          alt=""
-          loading="lazy"
-        />
-      ) : (
-        <SkillIcon />
-      )}
-      {label}
+    <span className="tech-tag experience-tech-tag">
+      <span className="skill-logo">
+        {icon ? (
+          <img
+            className="technology-icon"
+            src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}.svg`}
+            alt=""
+            loading="lazy"
+          />
+        ) : (
+          <SkillIcon name={label === "REST APIs" ? "route" : "core"} />
+        )}
+      </span>
+      <span className="skill-name">{label}</span>
     </span>
   );
 }
 
-function SkillIcon() {
+function SkillIcon({ name }: { name: "route" | "core" }) {
   return (
     <svg
       className="skill-icon"
@@ -37,8 +39,18 @@ function SkillIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M12 3 14 8l5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2Z" />
-      <circle cx="12" cy="13" r="2" />
+      {name === "route" ? (
+        <>
+          <circle cx="6" cy="6" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path d="M8 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3M8 18h3" />
+        </>
+      ) : (
+        <>
+          <path d="M12 3 14 8l5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2Z" />
+          <circle cx="12" cy="13" r="2" />
+        </>
+      )}
     </svg>
   );
 }
