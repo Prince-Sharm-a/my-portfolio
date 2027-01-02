@@ -4,7 +4,7 @@ import attendanceArtwork from "../assets/project-attendance.svg";
 import renderIcon from "../assets/render.svg";
 import opencvIcon from "../assets/opencv.svg";
 import pandasIcon from "../assets/pandas.svg";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 const technologyIcons: Record<string, string> = {
   "Next.js": "nextjs/nextjs-original",
@@ -190,6 +190,39 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 export default function WorkSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const gridRef = useRef<HTMLDivElement>(null);
+  const swipeStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const suppressClickRef = useRef(false);
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    suppressClickRef.current = false;
+    if (event.pointerType === "mouse" || !event.isPrimary) return;
+    swipeStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+    };
+  };
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 44 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+
+    suppressClickRef.current = true;
+    const direction = deltaX < 0 ? 1 : -1;
+    setActiveIndex((current) => (current + direction + projects.length) % projects.length);
+  };
+
+  const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClickRef.current = false;
+  };
 
   useEffect(() => {
     const element = gridRef.current;
@@ -242,7 +275,14 @@ export default function WorkSection() {
             an idea from code to reality.
           </p>
         </div>
-        <div className="project-grid" ref={gridRef}>
+        <div
+          className="project-grid"
+          ref={gridRef}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => { swipeStartRef.current = null; }}
+          onClickCapture={handleClickCapture}
+        >
           {projects.map((project, index) => {
             const total = projects.length;
 
