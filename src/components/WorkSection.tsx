@@ -197,7 +197,7 @@ export default function WorkSection() {
 
     let lastScroll = 0;
 
-    const handleWheel = (event: React.WheelEvent) => {
+    const handleWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
         return;
       }
@@ -217,10 +217,10 @@ export default function WorkSection() {
       });
     };
 
-    element.addEventListener("wheel", handleWheel as any, { passive: false });
+    element.addEventListener("wheel", handleWheel, { passive: false });
 
     return () => {
-      element.removeEventListener("wheel", handleWheel as any);
+      element.removeEventListener("wheel", handleWheel);
     }
   },[]);
 
